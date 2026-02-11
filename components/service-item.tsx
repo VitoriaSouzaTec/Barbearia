@@ -1,4 +1,4 @@
-import { BarbershopService } from '@prisma/client'
+import { BarbershopService } from "@/generated/prisma/client";
 import Image from "next/image";
 
 import { Button } from "./ui/button";

@@ -1,4 +1,4 @@
-import { Barbershop } from "@prisma/client";
+import { Barbershop } from "@/generated/prisma/client";
 import { StarIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
