@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "deploy": "npx vercel --prod",
     "dev": "next dev",
     "build": "npx prisma generate && next build",
     "start": "next start",
