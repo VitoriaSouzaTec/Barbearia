@@ -1,60 +1,36 @@
 import Link from "next/link";
-import { PageSectionContent, PageSectionTitle, PageSectionScroller } from "./page";
-import { ScissorsIcon } from "lucide-react";
+import { PageSectionScroller } from "./page";
+import { ScissorsIcon, Sparkles } from "lucide-react";
 
+interface QuickSearchCategory {
+  title: string;
+  search: string;
+}
+
+const categories: QuickSearchCategory[] = [
+  { title: "Cabelo", search: "cabelo" },
+  { title: "Barba", search: "barba" },
+  { title: "Sobrancelha", search: "sobrancelha" },
+  { title: "SPA", search: "spa" },
+  { title: "Acabamento", search: "acabamento" },
+  { title: "Hidratação", search: "hidratação" },
+];
 
 const QuickSearch = () => {
-    
-    return <PageSectionScroller>
-       
-        <Link href="/barbershop?search=corte" 
-        className="border-border bg-muted flex shrink-0 items-center justify-content gap-3 rounded-3xl px-4 py-2">
-
-        <ScissorsIcon  className="size-4"/>
-
-        <span className=" text-card-foreground text-sm font-medium ">Cabelo</span>
+  return (
+    <PageSectionScroller>
+      {categories.map((cat) => (
+        <Link
+          key={cat.title}
+          href={`/barbershops?search=${encodeURIComponent(cat.search)}`}
+          className="border border-border bg-card hover:bg-muted/80 transition-all flex shrink-0 items-center justify-center gap-2.5 rounded-3xl px-4 py-2 text-card-foreground hover:border-[#235334]"
+        >
+          <ScissorsIcon className="size-4 text-[#235334]" />
+          <span className="text-sm font-medium">{cat.title}</span>
         </Link>
-        {/* link 2 */}
-         <Link href="/barbershop?search=corte" 
-        className="border-border bg-muted flex shrink-0 items-center justify-content gap-3 rounded-3xl px-4 py-2">
-
-        <ScissorsIcon  className="size-4"/>
-
-        <span className=" text-card-foreground text-sm font-medium ">Barba</span>
-        </Link>
-        {/* link 3 */}
-         <Link href="/barbershop?search=corte" 
-        className="border-border bg-muted flex shrink-0 items-center justify-content gap-3 rounded-3xl px-4 py-2">
-
-        <ScissorsIcon  className="size-4"/>
-
-        <span className=" text-card-foreground text-sm font-medium ">Sobrancelha</span>
-        </Link>
-        {/* link 4 */}
-         <Link href="/barbershop?search=corte" 
-        className="border-border bg-muted flex shrink-0 items-center justify-content gap-3 rounded-3xl px-4 py-2">
-
-        <ScissorsIcon  className="size-4"/>
-
-        <span className=" text-card-foreground text-sm font-medium ">SPA</span>
-        </Link>
-        {/* link 5 */}
-         <Link href="/barbershop?search=corte" 
-        className="border-border bg-muted flex shrink-0 items-center justify-content gap-3 rounded-3xl px-4 py-2">
-
-        <ScissorsIcon  className="size-4"/>
-
-        <span className=" text-card-foreground text-sm font-medium ">Acabamento</span>
-        </Link>
-        {/* link 6 */}
-         <Link href="/barbershop?search=corte" 
-        className="border-border bg-muted flex shrink-0 items-center justify-content gap-3 rounded-3xl px-4 py-2">
-
-        <ScissorsIcon  className="size-4"/>
-
-        <span className=" text-card-foreground text-sm font-medium ">Tintura</span>
-        </Link>
+      ))}
     </PageSectionScroller>
+  );
 };
 
 export default QuickSearch;

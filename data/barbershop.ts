@@ -33,3 +33,37 @@ export const getBarbershopById = async (id: string) => {
   });
   return barbershop;
 };
+
+export const searchBarbershops = async (search?: string) => {
+  if (!search) {
+    return prisma.barbershop.findMany({
+      include: { services: true },
+    });
+  }
+
+  return prisma.barbershop.findMany({
+    where: {
+      OR: [
+        {
+          name: {
+            contains: search,
+            mode: "insensitive",
+          },
+        },
+        {
+          services: {
+            some: {
+              name: {
+                contains: search,
+                mode: "insensitive",
+              },
+            },
+          },
+        },
+      ],
+    },
+    include: {
+      services: true,
+    },
+  });
+};

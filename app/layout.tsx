@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { Toaster } from "sonner";
 import "./globals.css";
-import { Footer } from "@/components/footer";
-
+import { BotProvider, BotDrawer } from "@/bot-service";
+import { AuthProvider } from "@/context/auth-context";
+import { LoginDialog } from "@/components/login-dialog";
 
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
@@ -11,8 +12,8 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Old Court Barbearia",
-  description: "Barbearia Old Court",
+  title: "Old Court Barbearia | Agenda.ai",
+  description: "Barbearia Old Court - Agende seu atendimento online",
 };
 
 export default function RootLayout({
@@ -21,13 +22,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${jakarta.variable} antialiased`}
-      >
-        {children}
-        <Toaster />
-        <Footer />
+    <html lang="pt-BR">
+      <body className={`${jakarta.variable} antialiased min-h-screen bg-background text-foreground`}>
+        <AuthProvider>
+          <BotProvider>
+            {children}
+            <BotDrawer />
+            <LoginDialog />
+            <Toaster />
+          </BotProvider>
+        </AuthProvider>
       </body>
     </html>
   );
